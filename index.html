@@ -1274,6 +1274,10 @@
 #scroll.page02-scroll [data-node-id="59:8752"]{position:relative;top:auto;left:auto;right:auto;height:auto;display:flex;flex-direction:column;gap:24px;padding:8px 16px 16px}
 #scroll.page02-scroll [data-node-id="59:8752"]>div{position:relative;top:auto;left:auto;right:auto;width:100%;flex-shrink:0}
 #scroll.page02-scroll [data-node-id="59:8875"]{height:auto}
+
+/* Keep the Page 02 trip-duration pill on one line across device fonts. */
+[data-node-id="59:8826"]{width:max-content;height:auto;white-space:nowrap;word-break:normal;overflow:visible}
+[data-node-id="59:8826"]>p{white-space:nowrap}
 </style></head><body><div id="phone-shell"><main id="device" aria-label="途序 App"><div id="scroll"></div><div id="chrome"></div><div id="overlay"></div><div id="toast" role="status"></div></main></div><script>'use strict';
 const $=(s,r=document)=>r.querySelector(s),node=(id,r=document)=>$('[data-node-id="'+id+'"]',r);
 const shell=$('#phone-shell'),device=$('#device'),sc=$('#scroll'),chrome=$('#chrome'),ov=$('#overlay'),toastEl=$('#toast');
