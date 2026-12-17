@@ -1266,6 +1266,14 @@
 #chrome [data-node-id="59:13992"]{top:0;height:100%;overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;padding-bottom:16px;scrollbar-width:none;touch-action:pan-y pan-x;-webkit-overflow-scrolling:touch}
 #chrome [data-node-id="59:13993"]{position:sticky;top:0;z-index:3;background:#fff;border-radius:28px 28px 0 0;min-height:28px;touch-action:none}
 #chrome [data-node-id="59:14060"]{scrollbar-width:none;touch-action:pan-x pan-y}
+
+/* Page 02: reserve the two fixed top bars and footer; stack form sections in normal flow. */
+#scroll.page02-scroll{inset:116px 0 117px;overflow-y:auto;overflow-x:hidden;touch-action:pan-y;-webkit-overflow-scrolling:touch}
+#scroll.page02-scroll>[data-node-id="59:8739"]{height:auto!important;min-height:100%;overflow:visible!important;background:#f2f7fd}
+#scroll.page02-scroll [data-node-id="59:8740"]{position:relative;top:auto;height:auto;min-height:0}
+#scroll.page02-scroll [data-node-id="59:8752"]{position:relative;top:auto;left:auto;right:auto;height:auto;display:flex;flex-direction:column;gap:24px;padding:8px 16px 16px}
+#scroll.page02-scroll [data-node-id="59:8752"]>div{position:relative;top:auto;left:auto;right:auto;width:100%;flex-shrink:0}
+#scroll.page02-scroll [data-node-id="59:8875"]{height:auto}
 </style></head><body><div id="phone-shell"><main id="device" aria-label="途序 App"><div id="scroll"></div><div id="chrome"></div><div id="overlay"></div><div id="toast" role="status"></div></main></div><script>'use strict';
 const $=(s,r=document)=>r.querySelector(s),node=(id,r=document)=>$('[data-node-id="'+id+'"]',r);
 const shell=$('#phone-shell'),device=$('#device'),sc=$('#scroll'),chrome=$('#chrome'),ov=$('#overlay'),toastEl=$('#toast');
@@ -1294,7 +1302,7 @@ async function go(id,{back=false,push=true}={}){
  const info=pages[id];sc.innerHTML=await markup(id);chrome.innerHTML='';const root=sc.firstElementChild;
  root.style.width='402px';root.style.height=(id===map||id===splash||id===login?Math.max(viewH,874):Math.max(info.height,viewH))+'px';root.style.overflow='hidden';
  sc.style.overflowY=(id===map||id===splash||id===login)?'hidden':'auto';
- setupChrome(root,info);sc.classList.toggle('page03-scroll',id==='59:8925');sc.scrollTop=0;
+ setupChrome(root,info);sc.classList.toggle('page03-scroll',id==='59:8925');sc.classList.toggle('page02-scroll',id==='59:8739');sc.scrollTop=0;
  if(id===splash){timer=setTimeout(()=>go(login,{push:false}),3000);const brand=node('82:95');if(brand)brand.style.top=Math.max(130,viewH/2-117)+'px'}
  if(id===login)setupLogin();
  if(id===map){sheetExpanded=false;layoutSheet(false);setupSheet()}
