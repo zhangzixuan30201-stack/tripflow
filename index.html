@@ -1260,7 +1260,7 @@
 /* Day pills use natural widths and separate eight-pixel gaps. */
 [data-node-id="59:14193"]{display:flex;align-items:center;gap:8px;padding:0 16px;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;touch-action:pan-x}
 [data-node-id="59:14193"]::-webkit-scrollbar,[data-node-id="59:14060"]::-webkit-scrollbar{display:none}
-[data-node-id="59:14193"]>button{position:relative;left:auto;top:auto;transform:none;flex:0 0 auto;width:max-content;white-space:nowrap}
+[data-node-id="59:14193"]>button{position:relative;left:auto;top:auto;transform:none;translate:none;flex:0 0 auto;width:max-content;white-space:nowrap}
 /* Map sheet occupies exactly the visible area above the gesture bar. */
 #chrome>[data-node-id="59:13991"]{z-index:2;touch-action:auto;transition:top .23s ease,height .23s ease}
 #chrome [data-node-id="59:13992"]{top:0;height:100%;overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;padding-bottom:16px;scrollbar-width:none;touch-action:pan-y pan-x;-webkit-overflow-scrolling:touch}
@@ -1313,7 +1313,9 @@ function layoutSheet(animate=true){if(current!==map)return;
  const end=viewH-34,barEnd=bar?(bar.getBoundingClientRect().bottom-device.getBoundingClientRect().top)/scale:220;
  const expandedTop=Math.min(Math.max(116,barEnd+10),Math.max(116,end-120));
  const contentH=card.getBoundingClientRect().height/scale+handle.getBoundingClientRect().height/scale;
- const start=sheetExpanded?expandedTop:Math.max(expandedTop,end-contentH-12);
+ const preview=node('59:14054'), previewH=preview?preview.getBoundingClientRect().height/scale:0;
+ const fullHeight=contentH+previewH+16;
+ const start=sheetExpanded?Math.max(expandedTop,end-fullHeight):Math.max(expandedTop,end-contentH-12);
  sheet.style.transition=animate?'top .23s ease,height .23s ease':'none';
  sheet.style.top=start+'px';sheet.style.height=Math.max(0,end-start)+'px';
  handle.setAttribute('aria-label',sheetExpanded?'收起地图时间轴':'展开地图时间轴');handle.setAttribute('aria-expanded',String(sheetExpanded));
